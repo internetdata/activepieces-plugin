@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 0.0.3 - 2026-12-15
+
+### Fixes
+
+- Fail an empty address, AS number or domain with a message of its own ([`02c1f6c`](https://github.com/internetdata/activepieces-plugin/commit/02c1f6cda7ccf6c06d39ce0b9293ed23303b2cd6))
+- Link npm for the version Install Piece asks for ([`0b09cce`](https://github.com/internetdata/activepieces-plugin/commit/0b09cce5864e670b7f652f3719a9def1081b81be))
+
 ## 0.0.2 - 2026-12-15
 
 ### Fixes
