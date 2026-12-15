@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 0.0.2 - 2026-12-15
+
+### Fixes
+
+- Show InternetData's logo when the piece is installed from npm ([`caa15a8`](https://github.com/internetdata/activepieces-plugin/commit/caa15a843b34a5d45ab20dbf91a42416dfc7b1a3))
+
 ## 0.0.1 - 2026-12-15
 
 ### Features
