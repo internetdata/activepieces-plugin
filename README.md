@@ -9,7 +9,7 @@ It looks up an IP address, an AS or a domain in a flow, and each action is a too
 
 ## Getting Started
 
-In Activepieces, open Settings, then My Pieces, choose Install Piece, and enter `activepieces-piece-internetdata` with the version npm shows above. Then add the InternetData piece to a flow and connect it with an API key from the [console](https://app.internetdata.io). A free key, with no card, answers the basics; a [paid plan](https://internetdata.io/pricing), at the volume you need, adds the rest.
+In Activepieces, open Settings, then My Pieces, and choose Install Piece. Enter the package name, `activepieces-piece-internetdata`, and its newest version on [npm](https://www.npmjs.com/package/activepieces-piece-internetdata). Then add the InternetData piece to a flow and connect it with an API key from the [console](https://app.internetdata.io). A free key, with no card, answers the basics; a [paid plan](https://internetdata.io/pricing), at the volume you need, adds the rest.
 
 ## Actions
 
