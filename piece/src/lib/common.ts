@@ -54,8 +54,18 @@ async function call<T>(params: { method: HttpMethod; path: string; apiKey: strin
   return answer;
 }
 
+// A field mapped from an earlier step can resolve empty when the flow runs, which the builder's required check never
+// sees. Sent as is, it would reach the API as GET / and fail with a 404 that says nothing about the field.
+function pathPart(value: string | undefined, what: string): string {
+  const trimmed = (value ?? '').trim();
+  if (trimmed === '') {
+    throw new Error(`${what} is empty. If it's mapped from an earlier step, that step's output didn't hold one.`);
+  }
+  return encodeURIComponent(trimmed);
+}
+
 export async function lookupIp(apiKey: string, ip: string): Promise<LookupResult> {
-  return call<LookupResult>({ method: HttpMethod.GET, path: `/${encodeURIComponent(ip.trim())}`, apiKey });
+  return call<LookupResult>({ method: HttpMethod.GET, path: `/${pathPart(ip, 'The IP address')}`, apiKey });
 }
 
 export type BatchAnswer = {
@@ -73,11 +83,11 @@ export async function lookupIps(apiKey: string, ips: string[]): Promise<BatchAns
 
 // Takes AS15169 or 15169, as the API does.
 export async function lookupAsn(apiKey: string, asn: string): Promise<Record<string, unknown>> {
-  return call<Record<string, unknown>>({ method: HttpMethod.GET, path: `/asn/${encodeURIComponent(asn.trim())}`, apiKey });
+  return call<Record<string, unknown>>({ method: HttpMethod.GET, path: `/asn/${pathPart(asn, 'The AS number')}`, apiKey });
 }
 
 export async function lookupDomain(apiKey: string, domain: string): Promise<Record<string, unknown>> {
-  return call<Record<string, unknown>>({ method: HttpMethod.GET, path: `/domain/${encodeURIComponent(domain.trim())}`, apiKey });
+  return call<Record<string, unknown>>({ method: HttpMethod.GET, path: `/domain/${pathPart(domain, 'The domain')}`, apiKey });
 }
 
 export function parseIps(input: unknown): string[] {
