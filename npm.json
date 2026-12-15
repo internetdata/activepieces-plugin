@@ -4,5 +4,6 @@
   "keywords": ["activepieces", "activepieces-piece", "internetdata", "ip-address"],
   "homepage": "https://github.com/internetdata/activepieces-plugin#readme",
   "repository": { "type": "git", "url": "git+https://github.com/internetdata/activepieces-plugin.git" },
-  "license": "MIT"
+  "license": "MIT",
+  "logoUrl": "https://s3.internetdata.io/internetdata-public/brand/mark.svg"
 }
