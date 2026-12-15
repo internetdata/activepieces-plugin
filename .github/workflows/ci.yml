@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out Activepieces at ACTIVEPIECES_REF
+        run: bash scripts/fetch.sh
+      - name: Install, build, lint, test and bundle the piece
+        run: docker run --rm -v "$PWD:/app" -w /app -e CI=true oven/bun:1.4.4 bash scripts/build.sh
