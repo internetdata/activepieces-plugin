@@ -1,5 +1,5 @@
 {
-  "name": "activepieces-piece-internetdata",
+  "name": "@internetdata/activepieces-piece",
   "description": "Official InternetData piece for Activepieces.",
   "keywords": ["activepieces", "activepieces-piece", "internetdata", "ip-address"],
   "homepage": "https://github.com/internetdata/activepieces-plugin#readme",

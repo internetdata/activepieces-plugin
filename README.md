@@ -1,6 +1,6 @@
 # [<img src="https://s3.internetdata.io/internetdata-public/brand/mark.svg" alt="InternetData" height="28"/>](https://internetdata.io/) InternetData Activepieces Piece
 
-[![npm](https://img.shields.io/npm/v/activepieces-piece-internetdata)](https://www.npmjs.com/package/activepieces-piece-internetdata)
+[![npm](https://img.shields.io/npm/v/@internetdata/activepieces-piece)](https://www.npmjs.com/package/@internetdata/activepieces-piece)
 [![license](https://img.shields.io/github/license/internetdata/activepieces-plugin)](LICENSE)
 
 The official [InternetData](https://internetdata.io) piece for [Activepieces](https://www.activepieces.com).
@@ -9,7 +9,7 @@ It looks up an IP address, an AS or a domain in a flow, and each action is a too
 
 ## Getting Started
 
-In Activepieces, open Settings, then My Pieces, and choose Install Piece. Enter the package name, `activepieces-piece-internetdata`, and its newest version on [npm](https://www.npmjs.com/package/activepieces-piece-internetdata). Then add the InternetData piece to a flow and connect it with an API key from the [console](https://app.internetdata.io). A free key, with no card, answers the basics; a [paid plan](https://internetdata.io/pricing), at the volume you need, adds the rest.
+In Activepieces, open Settings, then My Pieces, and choose Install Piece. Enter the package name, `@internetdata/activepieces-piece`, and its newest version on [npm](https://www.npmjs.com/package/@internetdata/activepieces-piece). Then add the InternetData piece to a flow and connect it with an API key from the [console](https://app.internetdata.io). A free key, with no card, answers the basics; a [paid plan](https://internetdata.io/pricing), at the volume you need, adds the rest.
 
 ## Actions
 
