@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 0.0.4 - 2026-12-16
+
+### Fixes
+
+- Publish to npm as `@internetdata/activepieces-piece`, which Activepieces' MCP tools can find by name: install the piece under that name from now on ([`67128f1`](https://github.com/internetdata/activepieces-plugin/commit/67128f112575cf746bc9263e18976d6af7f6b08f))
+
 ## 0.0.3 - 2026-12-15
 
 ### Fixes
