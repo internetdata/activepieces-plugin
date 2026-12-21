@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 0.0.5 - 2026-12-21
+
+### Fixes
+
+- Tag the README's links to our sites with UTM ([`a15ac16`](https://github.com/internetdata/activepieces-plugin/commit/a15ac1656a8fdc37409bc4774527ee3be5dd630b))
+
 ## 0.0.4 - 2026-12-16
 
 ### Fixes
