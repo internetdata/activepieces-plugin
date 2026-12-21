@@ -1,15 +1,15 @@
-# [<img src="https://s3.internetdata.io/internetdata-public/brand/mark.svg" alt="InternetData" height="28"/>](https://internetdata.io/) InternetData Activepieces Piece
+# [<img src="https://s3.internetdata.io/internetdata-public/brand/mark.svg" alt="InternetData" height="28"/>](https://internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=activepieces-plugin) InternetData Activepieces Piece
 
 [![npm](https://img.shields.io/npm/v/@internetdata/activepieces-piece)](https://www.npmjs.com/package/@internetdata/activepieces-piece)
 [![license](https://img.shields.io/github/license/internetdata/activepieces-plugin)](LICENSE)
 
-The official [InternetData](https://internetdata.io) piece for [Activepieces](https://www.activepieces.com).
+The official [InternetData](https://internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=activepieces-plugin) piece for [Activepieces](https://www.activepieces.com).
 
 It looks up an IP address, an AS or a domain in a flow, and each action is a tool for Activepieces' agents and MCP servers too.
 
 ## Getting Started
 
-In Activepieces, open Settings, then My Pieces, and choose Install Piece. Enter the package name, `@internetdata/activepieces-piece`, and its newest version on [npm](https://www.npmjs.com/package/@internetdata/activepieces-piece). Then add the InternetData piece to a flow and connect it with an API key from the [console](https://app.internetdata.io). A free key, with no card, answers the basics; a [paid plan](https://internetdata.io/pricing), at the volume you need, adds the rest.
+In Activepieces, open Settings, then My Pieces, and choose Install Piece. Enter the package name, `@internetdata/activepieces-piece`, and its newest version on [npm](https://www.npmjs.com/package/@internetdata/activepieces-piece). Then add the InternetData piece to a flow and connect it with an API key from the [console](https://app.internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=activepieces-plugin). A free key, with no card, answers the basics; a [paid plan](https://internetdata.io/pricing?utm_source=readme&utm_medium=referral&utm_campaign=activepieces-plugin), at the volume you need, adds the rest.
 
 ## Actions
 
@@ -39,7 +39,7 @@ There are official InternetData client libraries available for many languages in
 
 Geolocation, anonymity, ownership, network, service and domain data for any IP address, AS or domain, by API or as databases you download.
 
-[<picture><source media="(prefers-color-scheme: dark)" srcset="https://s3.internetdata.io/internetdata-public/brand/logo-dark.svg"><img src="https://s3.internetdata.io/internetdata-public/brand/logo.svg" alt="InternetData" height="40"/></picture>](https://internetdata.io/)
+[<picture><source media="(prefers-color-scheme: dark)" srcset="https://s3.internetdata.io/internetdata-public/brand/logo-dark.svg"><img src="https://s3.internetdata.io/internetdata-public/brand/logo.svg" alt="InternetData" height="40"/></picture>](https://internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=activepieces-plugin)
 
 ## License
 
