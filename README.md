@@ -5,11 +5,11 @@
 
 The official [InternetData](https://internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=activepieces-plugin) piece for [Activepieces](https://www.activepieces.com).
 
-It looks up an IP address, an AS or a domain in a flow, and each action is a tool for Activepieces' agents and MCP servers too.
+It looks up an IP address, an AS or a domain in a flow. An assistant connected to Activepieces' MCP server can find the piece and add its actions to a flow.
 
 ## Getting Started
 
-In Activepieces, open Settings, then My Pieces, and choose Install Piece. Enter the package name, `@internetdata/activepieces-piece`, and its newest version on [npm](https://www.npmjs.com/package/@internetdata/activepieces-piece). Then add the InternetData piece to a flow and connect it with an API key from the [console](https://app.internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=activepieces-plugin). A free key, with no card, answers the basics; a [paid plan](https://internetdata.io/pricing?utm_source=readme&utm_medium=referral&utm_campaign=activepieces-plugin), at the volume you need, adds the rest.
+In Activepieces, open Platform Admin, then Pieces, and choose Install Piece. Enter the package name, `@internetdata/activepieces-piece`, and its newest version on [npm](https://www.npmjs.com/package/@internetdata/activepieces-piece). Then add the InternetData piece to a flow and connect it with an API key from the [console](https://app.internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=activepieces-plugin). A free key, with no card, answers the basics; a [paid plan](https://internetdata.io/pricing?utm_source=readme&utm_medium=referral&utm_campaign=activepieces-plugin), at the volume you need, adds the rest.
 
 ## Actions
 
