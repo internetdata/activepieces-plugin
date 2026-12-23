@@ -64,7 +64,15 @@ function pathPart(value: string | undefined, what: string): string {
   return encodeURIComponent(trimmed);
 }
 
+// The API's GET /{target} answers a domain too, and /myip for whoever asks, which is Activepieces' server. A flow that
+// checks a visitor's address must not take either for one. What passes this and is no address, the API refuses.
+const ADDRESS = /^(?:\d{1,3}(?:\.\d{1,3}){3}|[\da-f.]*:[\da-f.:]*(?:%\S+)?)$/i;
+
 export async function lookupIp(apiKey: string, ip: string): Promise<LookupResult> {
+  const text = (ip ?? '').trim();
+  if (text !== '' && !ADDRESS.test(text)) {
+    throw new Error(`"${text}" is not an IP address`);
+  }
   return call<LookupResult>({ method: HttpMethod.GET, path: `/${pathPart(ip, 'The IP address')}`, apiKey });
 }
 

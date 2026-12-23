@@ -42,7 +42,7 @@ describe('lookup ip', () => {
 
   test("an error carries the API's message", async () => {
     stubFetch(() => ({ status: 400, body: { error: 'not a valid IP address, AS number or domain' } }));
-    await expect(lookupIp(API_KEY, 'nope')).rejects.toThrow('InternetData answered 400: not a valid IP address, AS number or domain');
+    await expect(lookupIp(API_KEY, '999.1.1.1')).rejects.toThrow('InternetData answered 400: not a valid IP address, AS number or domain');
   });
 
   test('an empty value fails the step before any request, naming what is missing', async () => {
@@ -50,6 +50,14 @@ describe('lookup ip', () => {
     await expect(lookupIp(API_KEY, ' ')).rejects.toThrow('The IP address is empty.');
     await expect(lookupAsn(API_KEY, '')).rejects.toThrow('The AS number is empty.');
     await expect(lookupDomain(API_KEY, '')).rejects.toThrow('The domain is empty.');
+    expect(seen).toEqual([]);
+  });
+
+  test('a domain, or myip, is no address and is never sent as one', async () => {
+    const seen = stubFetch(() => ({ body: FULL }));
+    for (const text of ['abc.de', 'myip', '1.2.3', '8.8.8.8/24']) {
+      await expect(lookupIp(API_KEY, text)).rejects.toThrow(`"${text}" is not an IP address`);
+    }
     expect(seen).toEqual([]);
   });
 
