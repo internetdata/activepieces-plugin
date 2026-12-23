@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 0.0.6 - 2026-12-23
+
+### Fixes
+
+- Take only an address in Lookup IP: a domain, or `myip`, was answered as something other than the visitor ([`7ed3a21`](https://github.com/internetdata/activepieces-plugin/commit/7ed3a21978c9a29b75a22be90157c1214ab2948e))
+- Never list a refused address among Lookup IPs' answers, which text such as `constructor` was ([`152d238`](https://github.com/internetdata/activepieces-plugin/commit/152d2382e1a8cb8b4db92b8a9a233e86f8cb0709))
+
 ## 0.0.5 - 2026-12-21
 
 ### Fixes
