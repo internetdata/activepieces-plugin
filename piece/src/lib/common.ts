@@ -89,6 +89,22 @@ export async function lookupIps(apiKey: string, ips: string[]): Promise<BatchAns
   return answer;
 }
 
+// Each address's answer, in the order asked. Read as maps, since `constructor` is "in" every object.
+export function inOrder(ips: string[], answer: BatchAnswer) {
+  const results = new Map(Object.entries(answer.results));
+  const errors = new Map(Object.entries(answer.errors));
+  return {
+    results: ips.flatMap((ip) => {
+      const result = results.get(ip);
+      return result === undefined ? [] : [{ input: ip, ...withPartial(result) }];
+    }),
+    errors: ips.flatMap((ip) => {
+      const error = errors.get(ip);
+      return error === undefined ? [] : [{ input: ip, ...error }];
+    }),
+  };
+}
+
 // Takes AS15169 or 15169, as the API does.
 export async function lookupAsn(apiKey: string, asn: string): Promise<Record<string, unknown>> {
   return call<Record<string, unknown>>({ method: HttpMethod.GET, path: `/asn/${pathPart(asn, 'The AS number')}`, apiKey });

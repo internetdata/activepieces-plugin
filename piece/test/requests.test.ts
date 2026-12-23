@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { CAPPED, lookupAsn, lookupDomain, lookupIp, lookupIps, parseIps, USER_AGENT, withPartial } from '../src/lib/common';
+import { CAPPED, inOrder, lookupAsn, lookupDomain, lookupIp, lookupIps, parseIps, USER_AGENT, withPartial } from '../src/lib/common';
 import { API_KEY, stubFetch } from './helpers';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -75,6 +75,13 @@ describe('lookup ips', () => {
     expect(seen[0].path).toBe('/batch');
     expect(seen[0].body).toEqual({ ips: ['1.1.1.1', 'nope'] });
     expect(answer.errors['nope'].status).toBe(400);
+  });
+
+  test('answers come in the order asked, and a name every object has is no answer', () => {
+    const refused = { status: 400, error: 'not a valid IP address' };
+    const sorted = inOrder(['constructor', '8.8.8.8', '1.1.1.1'], { results: { '1.1.1.1': FULL, '8.8.8.8': BASICS }, errors: { constructor: refused } });
+    expect(sorted.results.map((result) => [result.input, result.partial])).toEqual([['8.8.8.8', true], ['1.1.1.1', false]]);
+    expect(sorted.errors).toEqual([{ input: 'constructor', ...refused }]);
   });
 
   test('a capped result fails the step', async () => {
