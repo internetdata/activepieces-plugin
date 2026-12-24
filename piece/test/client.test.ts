@@ -5,7 +5,7 @@ import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterAll, beforeAll, expect, test, vi } from 'vitest';
-import { send } from '../src/lib/client';
+import { send, usesEnvProxy } from '../src/lib/client';
 
 const folder = mkdtempSync(path.join(tmpdir(), 'internetdata-client-'));
 const seen: string[] = [];
@@ -39,4 +39,11 @@ test('refuses a certificate nobody vouches for, though the process is set to tak
   expect(await (await fetch(url, { headers: { Authorization: 'the setting holds' } })).json()).toEqual({ is_vpn: false });
   await expect(send(url, { method: 'GET', headers: { Authorization: 'Bearer test-key' } })).rejects.toThrow('InternetData could not be reached: ');
   expect(seen).toEqual(['the setting holds']);
+});
+
+test('takes the proxy from the environment wherever the process is told to', () => {
+  expect(usesEnvProxy({ NODE_USE_ENV_PROXY: '1' }, [])).toBe(true);
+  expect(usesEnvProxy({}, ['--use-env-proxy'])).toBe(true);
+  expect(usesEnvProxy({ NODE_OPTIONS: '--max-old-space-size=512 --use-env-proxy' }, [])).toBe(true);
+  expect(usesEnvProxy({ HTTPS_PROXY: 'http://127.0.0.1:3128', NODE_OPTIONS: '--no-warnings' }, [])).toBe(false);
 });

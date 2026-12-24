@@ -11,10 +11,14 @@ const QUIET_MS = 60_000;
 // agent of its own: the shared one's options win over a request's, and any code in the process can change them.
 const options = {
   rejectUnauthorized: true,
-  // As Node's fetch does: a proxy from the environment, where the process is told to use one.
-  proxyEnv: process.env['NODE_USE_ENV_PROXY'] === '1' ? process.env : undefined,
+  proxyEnv: usesEnvProxy(process.env, process.execArgv) ? process.env : undefined,
 };
 const agent = new Agent(options);
+
+// Whether the process is told to take its proxy from the environment, in any of the ways Node's fetch follows.
+export function usesEnvProxy(env: Record<string, string | undefined>, flags: string[]): boolean {
+  return env['NODE_USE_ENV_PROXY'] === '1' || [...flags, ...(env['NODE_OPTIONS'] ?? '').split(/\s+/)].includes('--use-env-proxy');
+}
 
 // Rejects when no answer came: any status is an answer.
 export function send(url: string, call: Call): Promise<Answer> {
