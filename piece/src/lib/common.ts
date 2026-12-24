@@ -1,4 +1,4 @@
-import { HttpError, HttpMethod, httpClient } from '@activepieces/pieces-common';
+import { send, type Call } from './client';
 
 export const INTERNETDATA_API_URL = 'https://api.internetdata.io';
 
@@ -30,28 +30,28 @@ export function readKey(auth: { secret_text: string }): string {
   return auth.secret_text.trim();
 }
 
-async function call<T>(params: { method: HttpMethod; path: string; apiKey: string; body?: unknown }): Promise<T> {
-  let answer: T;
-  try {
-    const response = await httpClient.sendRequest<T>({
-      method: params.method,
-      url: `${INTERNETDATA_API_URL}${params.path}`,
-      headers: { Authorization: `Bearer ${params.apiKey}`, 'User-Agent': USER_AGENT },
-      body: params.body,
-    });
-    answer = response.body;
-  } catch (error) {
-    if (error instanceof HttpError) {
-      const { status, body } = error.errorMessage().response;
-      const message = (body as { error?: unknown } | undefined)?.error;
-      throw new Error(`InternetData answered ${status}: ${typeof message === 'string' ? message : JSON.stringify(body)}`);
-    }
-    throw error;
+async function call<T>(params: { method: Call['method']; path: string; apiKey: string; body?: unknown }): Promise<T> {
+  const { status, body } = await send(`${INTERNETDATA_API_URL}${params.path}`, {
+    method: params.method,
+    headers: headersFor(params.apiKey),
+    body: params.body,
+  });
+  if (status < 200 || status > 299) {
+    const message = (body as { error?: unknown } | null)?.error;
+    throw new Error(`InternetData answered ${status}: ${typeof message === 'string' ? message : JSON.stringify(body)}`);
   }
-  if ((answer as { cap_reached?: unknown } | undefined)?.cap_reached === true) {
+  // A proxy's own page sent as a 200 is no lookup: a flow would read it as an address with nothing against it.
+  if (typeof body !== 'object' || body === null) {
+    throw new Error('InternetData could not be reached: the answer was not JSON');
+  }
+  if ((body as { cap_reached?: unknown }).cap_reached === true) {
     throw new Error(CAPPED);
   }
-  return answer;
+  return body as T;
+}
+
+export function headersFor(apiKey: string): Record<string, string> {
+  return { Authorization: `Bearer ${apiKey}`, 'User-Agent': USER_AGENT };
 }
 
 // A field mapped from an earlier step can resolve empty when the flow runs, which the builder's required check never
@@ -73,7 +73,7 @@ export async function lookupIp(apiKey: string, ip: string): Promise<LookupResult
   if (text !== '' && !ADDRESS.test(text)) {
     throw new Error(`"${text}" is not an IP address`);
   }
-  return call<LookupResult>({ method: HttpMethod.GET, path: `/${pathPart(ip, 'The IP address')}`, apiKey });
+  return call<LookupResult>({ method: 'GET', path: `/${pathPart(ip, 'The IP address')}`, apiKey });
 }
 
 export type BatchAnswer = {
@@ -82,7 +82,7 @@ export type BatchAnswer = {
 };
 
 export async function lookupIps(apiKey: string, ips: string[]): Promise<BatchAnswer> {
-  const answer = await call<BatchAnswer>({ method: HttpMethod.POST, path: '/batch', apiKey, body: { ips } });
+  const answer = await call<BatchAnswer>({ method: 'POST', path: '/batch', apiKey, body: { ips } });
   if (Object.values(answer.results).some((result) => result['cap_reached'] === true)) {
     throw new Error(CAPPED);
   }
@@ -107,11 +107,11 @@ export function inOrder(ips: string[], answer: BatchAnswer) {
 
 // Takes AS15169 or 15169, as the API does.
 export async function lookupAsn(apiKey: string, asn: string): Promise<Record<string, unknown>> {
-  return call<Record<string, unknown>>({ method: HttpMethod.GET, path: `/asn/${pathPart(asn, 'The AS number')}`, apiKey });
+  return call<Record<string, unknown>>({ method: 'GET', path: `/asn/${pathPart(asn, 'The AS number')}`, apiKey });
 }
 
 export async function lookupDomain(apiKey: string, domain: string): Promise<Record<string, unknown>> {
-  return call<Record<string, unknown>>({ method: HttpMethod.GET, path: `/domain/${pathPart(domain, 'The domain')}`, apiKey });
+  return call<Record<string, unknown>>({ method: 'GET', path: `/domain/${pathPart(domain, 'The domain')}`, apiKey });
 }
 
 export function parseIps(input: unknown): string[] {

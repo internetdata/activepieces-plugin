@@ -1,6 +1,6 @@
-import { HttpMethod, httpClient } from '@activepieces/pieces-common';
 import { PieceAuth } from '@activepieces/pieces-framework';
-import { INTERNETDATA_API_URL, USER_AGENT } from './common';
+import { send } from './client';
+import { headersFor, INTERNETDATA_API_URL } from './common';
 
 export const internetdataAuth = PieceAuth.SecretText({
   displayName: 'API Key',
@@ -10,14 +10,14 @@ A paid plan, at the volume you need, adds VPNs, proxies, hosting, the company an
   required: true,
   validate: async ({ auth }) => {
     try {
-      await httpClient.sendRequest({
-        method: HttpMethod.GET,
-        url: `${INTERNETDATA_API_URL}/api/v1/entitlement`,
-        headers: { Authorization: `Bearer ${auth}`, 'User-Agent': USER_AGENT },
-      });
-      return { valid: true };
-    } catch {
-      return { valid: false, error: 'InternetData did not accept this API key.' };
+      const { status } = await send(`${INTERNETDATA_API_URL}/api/v1/entitlement`, { method: 'GET', headers: headersFor(auth.trim()) });
+      if (status === 200) {
+        return { valid: true };
+      }
+      const refused = status === 401 || status === 403;
+      return { valid: false, error: refused ? 'InternetData did not accept this API key.' : `InternetData answered ${status}: try again shortly.` };
+    } catch (error) {
+      return { valid: false, error: error instanceof Error ? error.message : String(error) };
     }
   },
 });
