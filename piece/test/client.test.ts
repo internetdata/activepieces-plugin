@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { createServer, type Server } from 'node:https';
+import { createServer, globalAgent, type Server } from 'node:https';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -27,6 +27,7 @@ beforeAll(async () => {
 });
 
 afterAll(() => {
+  delete globalAgent.options.rejectUnauthorized;
   vi.unstubAllEnvs();
   server.close();
   rmSync(folder, { recursive: true });
@@ -34,6 +35,7 @@ afterAll(() => {
 
 test('refuses a certificate nobody vouches for, though the process is set to take any, and never sends it the key', async () => {
   vi.stubEnv('NODE_TLS_REJECT_UNAUTHORIZED', '0');
+  globalAgent.options.rejectUnauthorized = false;
   expect(await (await fetch(url, { headers: { Authorization: 'the setting holds' } })).json()).toEqual({ is_vpn: false });
   await expect(send(url, { method: 'GET', headers: { Authorization: 'Bearer test-key' } })).rejects.toThrow('InternetData could not be reached: ');
   expect(seen).toEqual(['the setting holds']);
