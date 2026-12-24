@@ -2,6 +2,17 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 0.0.7 - 2026-12-24
+
+Update from any earlier version. If your server reaches the internet through a proxy that opens TLS with a certificate of its own, name that certificate's authority in `NODE_EXTRA_CA_CERTS`, or lookups now fail.
+
+### Fixes
+
+- Check the API's certificate on every request, so that your key is sent to nobody else ([`c81b496`](https://github.com/internetdata/activepieces-plugin/commit/c81b496dc27e0eeacc14403303accc6f3b5194a0))
+- Go on checking it when other code in the same process has turned the check off ([`cce182a`](https://github.com/internetdata/activepieces-plugin/commit/cce182a5eb9e9a0d302c1d55cec862301cb07824))
+- Fail the step on an answer that is no JSON, which looked like an address with nothing against it ([`c81b496`](https://github.com/internetdata/activepieces-plugin/commit/c81b496dc27e0eeacc14403303accc6f3b5194a0))
+- Say that the API can't be reached, rather than that it didn't accept the key, when a connection is saved ([`c81b496`](https://github.com/internetdata/activepieces-plugin/commit/c81b496dc27e0eeacc14403303accc6f3b5194a0))
+
 ## 0.0.6 - 2026-12-23
 
 ### Fixes
