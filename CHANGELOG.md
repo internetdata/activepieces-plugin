@@ -2,9 +2,18 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 0.0.8 - 2026-12-25
+
+Where Activepieces reaches the internet through a proxy, a piece sees that proxy's settings only when `AP_SANDBOX_PROPAGATED_ENV_VARS` names them, such as `HTTPS_PROXY,NODE_USE_ENV_PROXY`. With a certificate of the proxy's own, add `NODE_EXTRA_CA_CERTS`.
+
+### Fixes
+
+- Go through the proxy where `--use-env-proxy` turns it on, as versions before 0.0.7 did ([`6dd1117`](https://github.com/internetdata/activepieces-plugin/commit/6dd1117c6718c9f8cee1d57345f07c364d144a9d))
+- Save a key only where InternetData itself answers for it: behind a proxy that answers with a page of its own, any key was saved as good ([`69f3095`](https://github.com/internetdata/activepieces-plugin/commit/69f30957790d0e0817e210532ef81448fab5636b))
+
 ## 0.0.7 - 2026-12-24
 
-Update from any earlier version. If your server reaches the internet through a proxy that opens TLS with a certificate of its own, name that certificate's authority in `NODE_EXTRA_CA_CERTS`, or lookups now fail.
+Update from any earlier version. If your server reaches the internet through a proxy that opens TLS with a certificate of its own, name that certificate's authority in `NODE_EXTRA_CA_CERTS`, and `NODE_EXTRA_CA_CERTS` in `AP_SANDBOX_PROPAGATED_ENV_VARS`, or lookups now fail.
 
 ### Fixes
 
